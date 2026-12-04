@@ -2,6 +2,6 @@
   "name": "artist-webpage",
   "compatibility_date": "2026-12-04",
   "assets": {
-    "directory": "./dist"
+    "directory": "./"
   }
 }
