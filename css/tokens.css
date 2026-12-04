@@ -1,0 +1,34 @@
+:root {
+  /* Core Palette — Obsidian Darkroom + Signal Vermilion */
+  --bg-obsidian: #070708;
+  --bg-elevated: #0e0e10;
+  --bg-card: rgba(12, 12, 14, 0.86);
+  --bg-glass: rgba(16, 16, 19, 0.72);
+
+  --ink-primary: #f4f2ed;
+  --ink-secondary: #a8a6a0;
+  --ink-muted: #6c6a65;
+
+  --accent-signal: #e8531e;
+  --accent-signal-hover: #ff622b;
+  --accent-glow: rgba(232, 83, 30, 0.28);
+
+  --line-hairline: rgba(255, 255, 255, 0.14);
+  --line-frame: rgba(255, 255, 255, 0.46);
+  --line-strong: rgba(255, 255, 255, 0.28);
+
+  /* Typography */
+  --font-display: 'Cinzel', 'Cormorant Garamond', Georgia, serif;
+  --font-editorial: 'Cormorant Garamond', Georgia, serif;
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'Space Mono', ui-monospace, SFMono-Regular, monospace;
+
+  /* Motion */
+  --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+
+  /* Layout */
+  --container-max: 1380px;
+  --radius-sm: 4px;
+  --radius-md: 6px;
+}

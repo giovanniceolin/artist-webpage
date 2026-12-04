@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PAWSA — Official Gallery & Sound Archive</title>
+  <meta
+    name="description"
+    content="Official exhibition gallery, live archive, discography vault, and 2026–2027 tour schedule for London house music artist & Solid Grooves co-founder PAWSA."
+  />
+  <meta name="theme-color" content="#070708" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="./css/tokens.css" />
+  <link rel="stylesheet" href="./css/base.css" />
+  <link rel="stylesheet" href="./css/hero.css" />
+  <link rel="stylesheet" href="./css/sections.css" />
+</head>
+<body class="is-loading">
+  <!-- Analog Film Grain Overlay -->
+  <div class="film-grain" aria-hidden="true"></div>
+
+  <!-- Custom Magnetic Cursor (Desktop Fine Pointers) -->
+  <div class="cursor" id="cursor" aria-hidden="true">
+    <div class="cursor__dot"></div>
+    <div class="cursor__ring">
+      <span class="cursor__label" id="cursor-label"></span>
+    </div>
+  </div>
+
+  <!-- Stage Aperture Preloader -->
+  <div class="preloader" id="preloader" aria-hidden="true">
+    <div class="preloader__inner">
+      <div class="preloader__meta">
+        <span>PAWSA // EXHIBITION ARCHIVE</span>
+        <span>LONDON · IBIZA · WORLDWIDE</span>
+      </div>
+      <div class="preloader__center">
+        <span class="preloader__word">PAWSA</span>
+        <div class="preloader__bar-track">
+          <div class="preloader__bar-fill" id="preloader-fill"></div>
+        </div>
+      </div>
+      <div class="preloader__bottom">
+        <span>SOLID GROOVES / PAWZ</span>
+        <span class="preloader__pct" id="preloader-pct">00%</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Full-Screen Editorial Menu Overlay -->
+  <div class="menu-overlay" id="menu-overlay" aria-hidden="true" role="dialog" aria-label="Site navigation">
+    <div class="menu-overlay__backdrop"></div>
+    <div class="menu-overlay__frame">
+      <header class="menu-overlay__header">
+        <div class="menu-overlay__brand">
+          <span class="live-dot"></span>
+          <span>PAWSA — GALLERY INDEX</span>
+        </div>
+        <button class="frame-btn frame-btn--close" id="menu-close-btn" type="button" aria-label="Close navigation menu">
+          <span>CLOSE</span>
+          <span class="frame-btn__icon">×</span>
+        </button>
+      </header>
+
+      <div class="menu-overlay__grid">
+        <nav class="menu-overlay__nav" aria-label="Primary wings">
+          <a href="#hero" class="menu-link" data-preview="./assets/images/artist/hero-pawsa-whp-bw.jpg">
+            <span class="menu-link__num">01</span>
+            <span class="menu-link__title">Viewfinder</span>
+            <span class="menu-link__tag">HOME STAGE</span>
+          </a>
+          <a href="#manifesto" class="menu-link" data-preview="./assets/images/artist/pawsa-portrait-official.jpg">
+            <span class="menu-link__num">02</span>
+            <span class="menu-link__title">The Artist</span>
+            <span class="menu-link__tag">DAVID ESEKHILE</span>
+          </a>
+          <a href="#gallery" class="menu-link" data-preview="./assets/images/live/pawsa-in-the-park-2025.jpg">
+            <span class="menu-link__num">03</span>
+            <span class="menu-link__title">Photo Exhibition</span>
+            <span class="menu-link__tag">10 ARCHIVE PLATES</span>
+          </a>
+          <a href="#music" class="menu-link" data-preview="./assets/images/releases/too-cool-to-be-careless.jpg">
+            <span class="menu-link__num">04</span>
+            <span class="menu-link__title">Vinyl Vault</span>
+            <span class="menu-link__tag">PAWZ &amp; SGR</span>
+          </a>
+          <a href="#tour" class="menu-link" data-preview="./assets/images/live/space-miami-mmw-2022.jpg">
+            <span class="menu-link__num">05</span>
+            <span class="menu-link__title">Live Dates</span>
+            <span class="menu-link__tag">2026 — 2027</span>
+          </a>
+          <a href="#dispatch" class="menu-link" data-preview="./assets/images/artist/pawsa-sc-avatar.jpg">
+            <span class="menu-link__num">06</span>
+            <span class="menu-link__title">Dispatches</span>
+            <span class="menu-link__tag">PRESS &amp; NOTES</span>
+          </a>
+        </nav>
+
+        <div class="menu-overlay__preview-col">
+          <div class="menu-preview-card">
+            <img
+              id="menu-preview-img"
+              src="./assets/images/artist/hero-pawsa-whp-bw.jpg"
+              alt="Selected gallery preview"
+            />
+            <div class="menu-preview-card__caption">
+              <span>PLATE PREVIEW</span>
+              <span>LONDON // 129 BPM</span>
+            </div>
+          </div>
+          <div class="menu-overlay__coords">
+            <div>
+              <span class="label-mono">IMPRINTS</span>
+              <p>PAWZ / SOLID GROOVES RECORDS</p>
+            </div>
+            <div>
+              <span class="label-mono">OFFICIAL CHANNELS</span>
+              <div class="menu-socials">
+                <a href="https://instagram.com/pawsaofficial" target="_blank" rel="noopener noreferrer">IG</a>
+                <a href="https://open.spotify.com/artist/4E0HD2PMY8kQJIjlShrLUS" target="_blank" rel="noopener noreferrer">SP</a>
+                <a href="https://soundcloud.com/pawsa" target="_blank" rel="noopener noreferrer">SC</a>
+                <a href="https://www.youtube.com/@PAWSA" target="_blank" rel="noopener noreferrer">YT</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       SECTION 01: VIEWFINDER HERO (Exact Visual Homage)
+       ========================================================= -->
+  <section class="hero" id="hero" aria-label="PAWSA Hero">
+    <!-- Blurred / Vignetted Full-Bleed Atmospheric Backdrop -->
+    <div class="hero__bg-outer" aria-hidden="true">
+      <img
+        id="hero-img-outer"
+        src="./assets/images/artist/hero-pawsa-whp-bw.jpg"
+        alt=""
+        decoding="async"
+      />
+    </div>
+
+    <!-- Sharp Framed Inner Viewfinder Portal -->
+    <div class="hero__frame" id="hero-frame">
+      <div class="hero__bg-inner" aria-hidden="true">
+        <img
+          id="hero-img-inner"
+          src="./assets/images/artist/hero-pawsa-whp-bw.jpg"
+          alt="PAWSA performing live at Warehouse Project Manchester"
+          decoding="async"
+        />
+      </div>
+
+      <div class="hero__scrim" aria-hidden="true"></div>
+
+      <!-- Inner Frame Hairline Border (draws in on load) -->
+      <div class="hero__border" aria-hidden="true"></div>
+
+      <!-- Top Micro Bar inside Frame -->
+      <header class="hero__topbar">
+        <div class="hero__eyebrow" data-cursor="INFO">
+          <span class="hero__date">DEC 19</span>
+          <span class="hero__city">LONDON — DRUMSHEDS</span>
+        </div>
+
+        <div class="hero__actions-top">
+          <button
+            class="frame-btn frame-btn--ghost"
+            id="hero-stage-toggle"
+            type="button"
+            title="Switch Hero View"
+            aria-label="Toggle stage camera angle"
+          >
+            <span>CAM 01/02</span>
+          </button>
+          <button
+            class="frame-btn"
+            id="menu-open-btn"
+            type="button"
+            data-cursor="MENU"
+            aria-expanded="false"
+            aria-controls="menu-overlay"
+          >
+            <span>MENU</span>
+            <span class="frame-btn__plus">+</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Monumental Editorial Serif Wordmark -->
+      <div class="hero__title-wrap">
+        <h1 class="hero__title" id="hero-title" aria-label="PAWSA">
+          <span class="char-mask"><span class="char" style="--i:0">P</span></span>
+          <span class="char-mask"><span class="char" style="--i:1">A</span></span>
+          <span class="char-mask"><span class="char" style="--i:2">W</span></span>
+          <span class="char-mask"><span class="char" style="--i:3">S</span></span>
+          <span class="char-mask"><span class="char" style="--i:4">A</span></span>
+        </h1>
+      </div>
+
+      <!-- Bottom Floating HUD Cards -->
+      <div class="hero__hud">
+        <!-- Bottom-Left: NEXT SHOW Card -->
+        <article class="hud-card hud-card--show" id="hero-show-card">
+          <div class="hud-card__header">NEXT SHOW</div>
+          <div class="hud-card__body">
+            <span class="hud-card__sub">DEC 19</span>
+            <h2 class="hud-card__title">LONDON, UK</h2>
+            <div class="hud-card__btns">
+              <button
+                class="btn-signal"
+                type="button"
+                data-cursor="BOOK"
+                data-open-ticket="show-london"
+              >
+                TICKETS
+              </button>
+              <a class="btn-outline" href="#tour" data-cursor="VIEW">TOUR</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Center Scroll Hint (subtle gallery pulse) -->
+        <a href="#manifesto" class="hero__scroll-cue" aria-label="Scroll to exhibition gallery">
+          <span class="hero__scroll-line"></span>
+          <span class="hero__scroll-text">ENTER EXHIBITION</span>
+        </a>
+
+        <!-- Bottom-Right: NEWS / LATEST RELEASE Card -->
+        <article class="hud-card hud-card--news" id="hero-news-card">
+          <a href="#music" class="hud-news__thumb" data-cursor="SPIN 12&quot;">
+            <img
+              src="./assets/images/releases/ride-on-me.jpg"
+              alt="PAWSA Ride On Me vinyl sleeve"
+            />
+          </a>
+          <div class="hud-news__info">
+            <span class="hud-news__eyebrow">NEWS</span>
+            <h2 class="hud-news__headline">
+              RIDE ON ME<br />&amp; IBIZA 2026
+            </h2>
+          </div>
+          <div class="hud-news__btns">
+            <button
+              class="btn-signal btn-signal--sm"
+              type="button"
+              id="hero-news-read-btn"
+              data-cursor="READ"
+              data-open-dispatch="dispatch-ibiza"
+            >
+              READ
+            </button>
+            <a class="btn-outline btn-outline--sm" href="#gallery" data-cursor="PLATES">
+              GALLERY
+            </a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Kinetic Scroll-Velocity Marquee Strip -->
+  <div class="marquee-band" aria-hidden="true">
+    <div class="marquee-track" id="marquee-track">
+      <div class="marquee-group">
+        <span>PAWSA</span><span class="sep">◆</span>
+        <span>SOLID GROOVES</span><span class="sep">◆</span>
+        <span>PAWZ IMPRINT</span><span class="sep">◆</span>
+        <span>LONDON UNDERGROUND</span><span class="sep">◆</span>
+        <span>DC-10 IBIZA</span><span class="sep">◆</span>
+        <span>HOUSE MUSIC ARCHIVE</span><span class="sep">◆</span>
+      </div>
+      <div class="marquee-group">
+        <span>PAWSA</span><span class="sep">◆</span>
+        <span>SOLID GROOVES</span><span class="sep">◆</span>
+        <span>PAWZ IMPRINT</span><span class="sep">◆</span>
+        <span>LONDON UNDERGROUND</span><span class="sep">◆</span>
+        <span>DC-10 IBIZA</span><span class="sep">◆</span>
+        <span>HOUSE MUSIC ARCHIVE</span><span class="sep">◆</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       SECTION 02: THE ARTIST / CURATORIAL MANIFESTO
+       ========================================================= -->
+  <section class="section manifesto" id="manifesto">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="section-kicker">WING 01 // CURATORIAL NOTE</span>
+        <span class="section-index">01 / 05</span>
+      </div>
+
+      <div class="manifesto__grid">
+        <div class="manifesto__copy">
+          <h2 class="manifesto__heading reveal">
+            Hypnotic low-end architecture, stripped back to pure groove.
+          </h2>
+          <p class="manifesto__lead reveal">
+            Born and forged in London, <strong>David Esekhile</strong> — known globally as
+            <strong>PAWSA</strong> — builds house music for dark rooms and sunrise terraces alike.
+            Since his 2014 <em>Pilot EP</em>, co-founding <strong>Solid Grooves</strong> in 2015,
+            and launching his solo imprint <strong>PAWZ</strong> in 2017, his catalog merges
+            minimalist UK tech-house discipline with unmistakable funk, hip-hop soul, and heavyweight
+            sub pressure.
+          </p>
+
+          <div class="manifesto__stats reveal">
+            <div class="stat-item">
+              <span class="stat-item__num" data-count="2014">2014</span>
+              <span class="stat-item__label">DEBUT PILOT EP</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-item__num" data-count="25000">25K+</span>
+              <span class="stat-item__label">GUNNERSBURY PARK</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-item__num" data-count="129">129</span>
+              <span class="stat-item__label">SIGNATURE BPM</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-item__num" data-count="100">SGR100+</span>
+              <span class="stat-item__label">SOLID GROOVES</span>
+            </div>
+          </div>
+
+          <div class="manifesto__actions reveal">
+            <a href="#gallery" class="btn-signal" data-cursor="ENTER">EXPLORE PHOTO ARCHIVE</a>
+            <a href="#music" class="btn-outline" data-cursor="LISTEN">AUDITION VINYL VAULT</a>
+          </div>
+        </div>
+
+        <!-- Dual Interactive Editorial Portrait Frame -->
+        <div class="manifesto__visual reveal">
+          <div class="portrait-frame" id="portrait-frame" data-cursor="FLIP">
+            <img
+              class="portrait-frame__img portrait-frame__img--primary"
+              src="./assets/images/artist/pawsa-portrait-official.jpg"
+              alt="Official editorial portrait of PAWSA in graphic green hoodie and dark sunglasses"
+            />
+            <img
+              class="portrait-frame__img portrait-frame__img--secondary"
+              src="./assets/images/artist/pawsa-sc-avatar.jpg"
+              alt="PAWSA editorial night portrait in cream shirt and durag"
+            />
+            <div class="portrait-frame__crosshair" aria-hidden="true">
+              <span>51.5072° N</span>
+              <span>0.1276° W</span>
+            </div>
+            <div class="portrait-frame__tag">
+              <span>PLATE 00 // PORTRAIT</span>
+              <span>HOVER TO SWITCH EXPOSURE</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       SECTION 03: THE PHOTOGRAPHIC EXHIBITION GALLERY
+       ========================================================= -->
+  <section class="section gallery-wing" id="gallery">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="section-kicker">WING 02 // LIVE &amp; STUDIO PHOTOGRAPHY</span>
+        <span class="section-index">02 / 05</span>
+      </div>
+
+      <div class="gallery-header reveal">
+        <div class="gallery-header__titles">
+          <h2 class="display-title">THE EXHIBITION</h2>
+          <p class="gallery-header__sub">
+            Ten archival frames capturing PAWSA from Printworks press halls and Gunnersbury Park to
+            DC-10 Ibiza and Club Space Miami.
+          </p>
+        </div>
+
+        <div class="gallery-controls">
+          <div class="filter-pills" id="gallery-filters" role="tablist" aria-label="Filter gallery plates">
+            <button class="filter-pill is-active" data-filter="all" type="button">ALL PLATES (10)</button>
+            <button class="filter-pill" data-filter="london" type="button">LONDON &amp; UK</button>
+            <button class="filter-pill" data-filter="ibiza" type="button">IBIZA &amp; EUROPE</button>
+            <button class="filter-pill" data-filter="miami" type="button">MIAMI</button>
+            <button class="filter-pill" data-filter="portrait" type="button">PORTRAITS</button>
+          </div>
+
+          <div class="gallery-toggles">
+            <button
+              class="mode-toggle is-active"
+              id="tone-toggle-btn"
+              type="button"
+              title="Toggle Monochrome / Raw Stage Color"
+            >
+              <span class="mode-toggle__dot"></span>
+              <span id="tone-toggle-label">SILVER B&amp;W</span>
+            </button>
+            <div class="view-switch" role="group" aria-label="Gallery layout">
+              <button class="view-btn is-active" id="view-grid-btn" type="button">GRID</button>
+              <button class="view-btn" id="view-rail-btn" type="button">FILMSTRIP</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Gallery Container (Grid OR Horizontal Filmstrip) -->
+      <div class="gallery-stage is-monochrome" id="gallery-stage">
+        <div class="gallery-grid" id="gallery-grid"></div>
+      </div>
+
+      <div class="filmstrip-hint" id="filmstrip-hint" hidden>
+        <span>DRAG OR SCROLL HORIZONTALLY TO BROWSE EXHIBITION RAIL</span>
+        <span>CLICK ANY PLATE FOR FULL-SCREEN CURATOR VIEW</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       SECTION 04: DISCOGRAPHY & INTERACTIVE VINYL VAULT
+       ========================================================= -->
+  <section class="section vault-wing" id="music">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="section-kicker">WING 03 // PAWZ &amp; SOLID GROOVES VAULT</span>
+        <span class="section-index">03 / 05</span>
+      </div>
+
+      <div class="vault-header reveal">
+        <div>
+          <h2 class="display-title">VINYL &amp; SOUND</h2>
+          <p class="vault-header__sub">
+            Official releases from <strong>PAWZ</strong>, <strong>Solid Grooves</strong>,
+            <strong>Circoloco</strong>, and <strong>F1® The Album</strong>. Select any 12" pressing to
+            spin and audition live audio.
+          </p>
+        </div>
+
+        <!-- Live Canvas Spectrum Visualizer -->
+        <div class="vault-meter">
+          <div class="vault-meter__top">
+            <span class="live-dot" id="audio-live-dot"></span>
+            <span id="deck-status-text">DECK STANDBY // SELECT A RECORD</span>
+          </div>
+          <canvas id="spectrum-canvas" width="320" height="56" aria-hidden="true"></canvas>
+        </div>
+      </div>
+
+      <div class="vault-layout">
+        <!-- Interactive Spinning Vinyl Turntable Stage -->
+        <div class="vault-turntable reveal">
+          <div class="turntable-card">
+            <div class="turntable-disc-wrap">
+              <div class="vinyl-disc" id="active-vinyl-disc">
+                <div class="vinyl-disc__grooves"></div>
+                <img
+                  id="active-vinyl-art"
+                  src="./assets/images/releases/too-cool-to-be-careless.jpg"
+                  alt="Selected PAWSA release artwork"
+                  class="vinyl-disc__label"
+                />
+                <div class="vinyl-disc__spindle"></div>
+              </div>
+              <div class="turntable-arm" id="turntable-arm"></div>
+            </div>
+
+            <div class="turntable-meta">
+              <span class="label-mono" id="active-release-catalog">PAWZ // 2024</span>
+              <h3 class="turntable-meta__title" id="active-release-title">TOO COOL TO BE CARELESS</h3>
+              <p class="turntable-meta__credits" id="active-release-credits">
+                PAWSA · Original Club Edit · 129 BPM
+              </p>
+
+              <div class="turntable-controls">
+                <button class="btn-signal" id="deck-play-btn" type="button" data-cursor="PLAY">
+                  ▶ AUDITION TRACK
+                </button>
+                <a
+                  class="btn-outline"
+                  id="active-release-stream"
+                  href="https://open.spotify.com/artist/4E0HD2PMY8kQJIjlShrLUS"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  SPOTIFY ↗
+                </a>
+              </div>
+
+              <div class="turntable-progress">
+                <div class="turntable-progress__bar" id="deck-progress-bar">
+                  <div class="turntable-progress__fill" id="deck-progress-fill"></div>
+                </div>
+                <div class="turntable-progress__times">
+                  <span id="deck-time-cur">0:00</span>
+                  <span id="deck-audio-mode">APPLE PREVIEW / SYNTH</span>
+                  <span id="deck-time-dur">0:30</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Release Catalog Wall -->
+        <div class="vault-catalog" id="vault-catalog"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       SECTION 05: LIVE DATES / WORLD TOUR SCHEDULE
+       ========================================================= -->
+  <section class="section tour-wing" id="tour">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="section-kicker">WING 04 // RESIDENCIES &amp; FESTIVAL CIRCUIT</span>
+        <span class="section-index">04 / 05</span>
+      </div>
+
+      <div class="tour-header reveal">
+        <h2 class="display-title">LIVE DATES</h2>
+        <div class="filter-pills" id="tour-filters" role="tablist" aria-label="Filter tour dates">
+          <button class="filter-pill is-active" data-region="all" type="button">ALL REGIONS</button>
+          <button class="filter-pill" data-region="uk-eu" type="button">UK / EUROPE</button>
+          <button class="filter-pill" data-region="ibiza" type="button">IBIZA</button>
+          <button class="filter-pill" data-region="americas" type="button">AMERICAS</button>
+        </div>
+      </div>
+
+      <div class="tour-table" id="tour-table"></div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       SECTION 06: PRESS DISPATCHES & MONUMENTAL FOOTER
+       ========================================================= -->
+  <section class="section dispatch-wing" id="dispatch">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="section-kicker">WING 05 // EDITORIAL DISPATCHES</span>
+        <span class="section-index">05 / 05</span>
+      </div>
+
+      <div class="dispatch-grid" id="dispatch-grid"></div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__top">
+        <div class="footer__newsletter">
+          <span class="label-mono">PRIVATE ACCESS LIST</span>
+          <h3 class="footer__prompt">Receive vinyl test pressings, secret warehouse drops &amp; pre-sale links.</h3>
+          <form class="newsletter-form" id="newsletter-form">
+            <input
+              type="email"
+              id="newsletter-email"
+              placeholder="ENTER YOUR EMAIL ADDRESS"
+              required
+              aria-label="Email address for private access list"
+            />
+            <button type="submit" class="btn-signal" data-cursor="JOIN">JOIN</button>
+          </form>
+          <p class="newsletter-status" id="newsletter-status" aria-live="polite"></p>
+        </div>
+
+        <div class="footer__cols">
+          <div>
+            <span class="label-mono">EXHIBITION</span>
+            <ul>
+              <li><a href="#hero">Viewfinder</a></li>
+              <li><a href="#manifesto">The Artist</a></li>
+              <li><a href="#gallery">Photo Archive</a></li>
+              <li><a href="#music">Vinyl Vault</a></li>
+              <li><a href="#tour">Live Dates</a></li>
+            </ul>
+          </div>
+          <div>
+            <span class="label-mono">ECOSYSTEM</span>
+            <ul>
+              <li><a href="https://open.spotify.com/artist/4E0HD2PMY8kQJIjlShrLUS" target="_blank" rel="noopener noreferrer">Spotify</a></li>
+              <li><a href="https://soundcloud.com/pawsa" target="_blank" rel="noopener noreferrer">SoundCloud</a></li>
+              <li><a href="https://www.youtube.com/@PAWSA" target="_blank" rel="noopener noreferrer">YouTube</a></li>
+              <li><a href="https://instagram.com/pawsaofficial" target="_blank" rel="noopener noreferrer">Instagram</a></li>
+              <li><a href="https://pawsaofficial.com" target="_blank" rel="noopener noreferrer">PAWSAA Archive</a></li>
+            </ul>
+          </div>
+          <div>
+            <span class="label-mono">TELEMETRY</span>
+            <p class="footer__clock" id="london-clock">LONDON // --:--:-- GMT</p>
+            <p class="footer__loc">BOOKINGS: SOLID GROOVES / CAA</p>
+            <p class="footer__loc">IMPRINTS: PAWZ · SGR · CIRCOLOCO</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer__wordmark" id="footer-wordmark" aria-hidden="true">PAWSA</div>
+
+      <div class="footer__bottom">
+        <span>© 2026 PAWSA EXHIBITION CONCEPT — LONDON, UK</span>
+        <span>DESIGNED AROUND MONOCHROME STAGE ARCHITECTURE</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Persistent Floating Mini Audio Player -->
+  <aside class="mini-player" id="mini-player" aria-label="Active audio deck" hidden>
+    <img id="mini-art" src="./assets/images/releases/too-cool-to-be-careless.jpg" alt="" />
+    <div class="mini-player__info">
+      <span class="mini-player__eyebrow">NOW SPINNING</span>
+      <strong id="mini-title">TOO COOL TO BE CARELESS</strong>
+    </div>
+    <div class="mini-player__controls">
+      <button type="button" id="mini-prev-btn" aria-label="Previous track">◀</button>
+      <button type="button" id="mini-play-btn" class="mini-play" aria-label="Play or pause">❚❚</button>
+      <button type="button" id="mini-next-btn" aria-label="Next track">▶</button>
+    </div>
+  </aside>
+
+  <!-- Full-Screen Curatorial Gallery Lightbox -->
+  <div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-label="Photo plate viewer">
+    <div class="lightbox__backdrop" id="lightbox-backdrop"></div>
+    <div class="lightbox__shell">
+      <header class="lightbox__top">
+        <div class="lightbox__meta">
+          <span class="label-mono" id="lb-plate-num">PLATE 01 / 10</span>
+          <span class="lightbox__venue" id="lb-venue">PRINTWORKS LONDON — 2022</span>
+        </div>
+        <div class="lightbox__top-actions">
+          <button class="frame-btn frame-btn--ghost" id="lb-tone-btn" type="button">TOGGLE COLOR</button>
+          <button class="frame-btn" id="lb-close-btn" type="button">CLOSE ×</button>
+        </div>
+      </header>
+
+      <div class="lightbox__stage">
+        <button class="lb-arrow lb-arrow--prev" id="lb-prev-btn" type="button" aria-label="Previous plate">←</button>
+        <figure class="lightbox__figure">
+          <img id="lb-img" src="" alt="" />
+          <figcaption class="lightbox__caption">
+            <h3 id="lb-title"></h3>
+            <p id="lb-desc"></p>
+            <div class="lightbox__tags" id="lb-tags"></div>
+          </figcaption>
+        </figure>
+        <button class="lb-arrow lb-arrow--next" id="lb-next-btn" type="button" aria-label="Next plate">→</button>
+      </div>
+
+      <div class="lightbox__strip" id="lb-strip"></div>
+    </div>
+  </div>
+
+  <!-- Ticket Reservation / Pass Modal -->
+  <div class="modal" id="ticket-modal" aria-hidden="true" role="dialog" aria-label="Show ticket pass">
+    <div class="modal__backdrop" data-close-modal></div>
+    <div class="modal__card">
+      <header class="modal__head">
+        <span class="label-mono">OFFICIAL PASS ACCESS</span>
+        <button class="frame-btn" type="button" data-close-modal>CLOSE ×</button>
+      </header>
+      <div class="modal__body" id="ticket-modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Editorial Dispatch Reader Modal -->
+  <div class="modal" id="dispatch-modal" aria-hidden="true" role="dialog" aria-label="Editorial dispatch">
+    <div class="modal__backdrop" data-close-modal></div>
+    <div class="modal__card modal__card--wide">
+      <header class="modal__head">
+        <span class="label-mono" id="dispatch-modal-kicker">DISPATCH // 2026</span>
+        <button class="frame-btn" type="button" data-close-modal>CLOSE ×</button>
+      </header>
+      <div class="modal__body" id="dispatch-modal-body"></div>
+    </div>
+  </div>
+
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>
