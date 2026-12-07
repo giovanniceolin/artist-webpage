@@ -7,22 +7,28 @@ function initPreloader() {
   const fill = document.getElementById('preloader-fill');
   const pctEl = document.getElementById('preloader-pct');
 
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    preloader?.classList.add('is-done');
+    document.body.classList.remove('is-loading');
+    return;
+  }
+
   let pct = 0;
   const step = () => {
-    pct = Math.min(100, pct + Math.floor(Math.random() * 16 + 10));
+    pct = Math.min(100, pct + Math.floor(Math.random() * 18 + 18));
     if (fill) fill.style.width = `${pct}%`;
     if (pctEl) pctEl.textContent = `${String(pct).padStart(2, '0')}%`;
 
     if (pct < 100) {
-      setTimeout(step, 55);
+      setTimeout(step, 40);
     } else {
       setTimeout(() => {
         preloader?.classList.add('is-done');
         document.body.classList.remove('is-loading');
-      }, 220);
+      }, 140);
     }
   };
-  setTimeout(step, 80);
+  setTimeout(step, 40);
 }
 
 function initCustomCursor() {
@@ -151,6 +157,9 @@ function initScrollRevealAndMarquee() {
       entries.forEach((entry) => {
         if (entry.isIntersecting) {
           entry.target.classList.add('is-visible');
+          if (entry.target.classList.contains('manifesto__stats')) {
+            animateCounters(entry.target);
+          }
           observer.unobserve(entry.target);
         }
       });
@@ -158,6 +167,32 @@ function initScrollRevealAndMarquee() {
     { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }
   );
   reveals.forEach((el) => observer.observe(el));
+
+  function animateCounters(wrap) {
+    wrap.querySelectorAll('[data-count]').forEach((el) => {
+      const target = Number(el.dataset.count);
+      const raw = el.textContent.trim();
+      const hasSgr = raw.startsWith('SGR');
+      const hasK = raw.includes('K');
+      const hasPlus = raw.endsWith('+');
+      const start = performance.now();
+      const dur = 950;
+      const tick = (now) => {
+        const p = Math.min(1, (now - start) / dur);
+        const eased = 1 - Math.pow(1 - p, 3);
+        const val = Math.round(target * eased);
+        if (hasK) {
+          el.textContent = `${Math.round(val / 1000)}K${hasPlus ? '+' : ''}`;
+        } else if (hasSgr) {
+          el.textContent = `SGR${val}${hasPlus ? '+' : ''}`;
+        } else {
+          el.textContent = `${val}${hasPlus ? '+' : ''}`;
+        }
+        if (p < 1) requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    });
+  }
 
   // Scroll-velocity reactive kinetic marquee
   const track = document.getElementById('marquee-track');

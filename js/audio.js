@@ -9,13 +9,11 @@ import { RELEASES } from './data.js';
  */
 export class VinylAudioEngine {
   constructor() {
-    this.currentIdx = RELEASES.findIndex((r) => r.id === 'too-cool');
-    if (this.currentIdx < 0) this.currentIdx = 0;
+    this.currentIdx = 0;
 
     this.isPlaying = false;
     this.mode = 'preview'; // 'preview' | 'synth'
     this.audio = new Audio();
-    this.audio.crossOrigin = 'anonymous';
     this.audio.preload = 'none';
 
     this.ctx = null;

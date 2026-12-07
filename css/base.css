@@ -96,7 +96,7 @@ a {
   display: none;
 }
 
-@media (pointer: fine) {
+@media (pointer: fine) and (min-width: 769px) {
   .cursor {
     display: block;
     position: fixed;

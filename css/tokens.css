@@ -2,8 +2,8 @@
   /* Core Palette — Obsidian Darkroom + Signal Vermilion */
   --bg-obsidian: #070708;
   --bg-elevated: #0e0e10;
-  --bg-card: rgba(12, 12, 14, 0.86);
-  --bg-glass: rgba(16, 16, 19, 0.72);
+  --bg-card: rgba(12, 12, 14, 0.9);
+  --bg-glass: rgba(16, 16, 19, 0.78);
 
   --ink-primary: #f4f2ed;
   --ink-secondary: #a8a6a0;
@@ -14,7 +14,7 @@
   --accent-glow: rgba(232, 83, 30, 0.28);
 
   --line-hairline: rgba(255, 255, 255, 0.14);
-  --line-frame: rgba(255, 255, 255, 0.46);
+  --line-frame: rgba(255, 255, 255, 0.56);
   --line-strong: rgba(255, 255, 255, 0.28);
 
   /* Typography */

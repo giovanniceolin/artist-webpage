@@ -100,13 +100,36 @@ export class GalleryExhibition {
     this.els.viewGridBtn?.addEventListener('click', () => this.setRailMode(false));
     this.els.viewRailBtn?.addEventListener('click', () => this.setRailMode(true));
 
-    // 3D micro-tilt on cards + Lightbox click
+    // 3D micro-tilt on cards + Lightbox click & keyboard
     this.els.grid?.addEventListener('click', (e) => {
       const card = e.target.closest('[data-plate-idx]');
       if (card) {
         this.openLightbox(Number(card.dataset.plateIdx));
       }
     });
+
+    this.els.grid?.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        const card = e.target.closest('[data-plate-idx]');
+        if (card) {
+          e.preventDefault();
+          this.openLightbox(Number(card.dataset.plateIdx));
+        }
+      }
+    });
+
+    // Smooth vertical wheel -> horizontal scroll in Filmstrip mode
+    this.els.grid?.addEventListener(
+      'wheel',
+      (e) => {
+        if (!this.isRailMode) return;
+        if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
+          e.preventDefault();
+          this.els.grid.scrollLeft += e.deltaY * 1.1;
+        }
+      },
+      { passive: false }
+    );
 
     this.els.grid?.addEventListener('mousemove', (e) => {
       if (this.isRailMode) return;

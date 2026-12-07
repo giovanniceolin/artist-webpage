@@ -167,8 +167,8 @@ body:not(.is-loading) .hero__border {
   transform: translateY(108%);
   opacity: 0;
   transition:
-    transform 0.95s var(--ease-expo) calc(0.16s + var(--i) * 0.065s),
-    opacity 0.65s ease calc(0.16s + var(--i) * 0.065s);
+    transform 0.72s var(--ease-expo) calc(0.08s + var(--i) * 0.045s),
+    opacity 0.48s ease calc(0.08s + var(--i) * 0.045s);
 }
 
 body:not(.is-loading) .char {
@@ -188,15 +188,15 @@ body:not(.is-loading) .char {
 
 .hud-card {
   background: var(--bg-card);
-  border: 1px solid rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.22);
   border-radius: var(--radius-md);
   backdrop-filter: blur(16px);
-  box-shadow: 0 18px 46px rgba(0, 0, 0, 0.58);
+  box-shadow: 0 18px 46px rgba(0, 0, 0, 0.62);
   opacity: 0;
-  transform: translateY(20px);
+  transform: translateY(18px);
   transition:
-    opacity 0.8s var(--ease-expo) 0.45s,
-    transform 0.8s var(--ease-expo) 0.45s,
+    opacity 0.58s var(--ease-expo) 0.22s,
+    transform 0.58s var(--ease-expo) 0.22s,
     border-color 0.25s ease;
 }
 
@@ -265,7 +265,7 @@ body:not(.is-loading) .hud-card {
   gap: 8px;
   margin-bottom: 4px;
   opacity: 0;
-  transition: opacity 0.8s ease 0.75s, transform 0.3s ease;
+  transition: opacity 0.55s ease 0.4s, transform 0.3s ease;
 }
 
 body:not(.is-loading) .hero__scroll-cue {
@@ -316,7 +316,7 @@ body:not(.is-loading) .hero__scroll-cue {
   align-items: center;
   gap: 14px;
   padding: 12px 14px;
-  transition-delay: 0.55s;
+  transition-delay: 0.28s;
 }
 
 .hud-news__thumb {
@@ -562,7 +562,9 @@ body:not(.is-loading) .hero__scroll-cue {
 @media (max-width: 960px) {
   .hero {
     padding: 18px;
-    min-height: 680px;
+    height: auto;
+    min-height: 100svh;
+    max-height: none;
   }
 
   .hero__hud {
